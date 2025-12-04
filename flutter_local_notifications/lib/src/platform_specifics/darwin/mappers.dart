@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'initialization_settings.dart';
 import 'notification_action.dart';
 import 'notification_attachment.dart';
@@ -13,7 +15,7 @@ extension DarwinNotificationActionMapper on DarwinNotificationAction {
         'options': options
             .map((e) => 1 << e.index) // ignore: always_specify_types
             .toList(),
-        'type': type.name,
+        'type': describeEnum(type),
         if (buttonTitle != null) 'buttonTitle': buttonTitle!,
         if (placeholder != null) 'placeholder': placeholder!,
       };
@@ -36,13 +38,10 @@ extension DarwinInitializationSettingsMapper on DarwinInitializationSettings {
         'requestAlertPermission': requestAlertPermission,
         'requestSoundPermission': requestSoundPermission,
         'requestBadgePermission': requestBadgePermission,
-        'requestProvisionalPermission': requestProvisionalPermission,
         'requestCriticalPermission': requestCriticalPermission,
         'defaultPresentAlert': defaultPresentAlert,
         'defaultPresentSound': defaultPresentSound,
         'defaultPresentBadge': defaultPresentBadge,
-        'defaultPresentBanner': defaultPresentBanner,
-        'defaultPresentList': defaultPresentList,
         'notificationCategories': notificationCategories
             .map((e) => e.toMap()) // ignore: always_specify_types
             .toList(),
@@ -51,11 +50,11 @@ extension DarwinInitializationSettingsMapper on DarwinInitializationSettings {
 
 extension on DarwinNotificationAttachmentThumbnailClippingRect {
   Map<String, Object> toMap() => <String, Object>{
-        'x': x,
-        'y': y,
-        'width': width,
-        'height': height,
-      };
+    'x': x,
+    'y': y,
+    'width': width,
+    'height': height,
+  };
 }
 
 extension DarwinNotificationAttachmentMapper on DarwinNotificationAttachment {
@@ -72,13 +71,11 @@ extension DarwinNotificationDetailsMapper on DarwinNotificationDetails {
         'presentAlert': presentAlert,
         'presentSound': presentSound,
         'presentBadge': presentBadge,
-        'presentBanner': presentBanner,
-        'presentList': presentList,
         'subtitle': subtitle,
         'sound': sound,
         'badgeNumber': badgeNumber,
         'threadIdentifier': threadIdentifier,
-        'interruptionLevel': interruptionLevel?.index,
+        'interruptionLevel': interruptionLevel?.value,
         'attachments': attachments
             ?.map((a) => a.toMap()) // ignore: always_specify_types
             .toList(),
